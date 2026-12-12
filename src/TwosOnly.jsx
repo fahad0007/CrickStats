@@ -408,7 +408,7 @@ export default function TwosOnly({ adminMode = false, onBack }) {
           </button>
         ))}
 
-        {/* <div className="twos-sync">
+        <div className="twos-sync">
           <i className={firebaseReady ? "online" : ""} />
 
           <div>
@@ -424,7 +424,7 @@ export default function TwosOnly({ adminMode = false, onBack }) {
                 : "Check your .env setup"}
             </small>
           </div>
-        </div> */}
+        </div>
 
         {onBack && (
           <button
