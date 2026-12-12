@@ -1,0 +1,1183 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   TWOS ONLY — GULLYSTATS THEME
+========================================= */
+
+.twos-app {
+    --twos-bg: #080d18;
+    --twos-panel: #101827;
+    --twos-panel2: #182438;
+    --twos-border: rgba(148, 163, 184, .14);
+    --twos-text: #eef2ff;
+    --twos-muted: #8795aa;
+    --twos-lime: #a3e635;
+    --twos-danger: #fb7185;
+
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    background:
+        radial-gradient(ellipse at 78% -12%, rgba(59,130,246,.13), transparent 34%),
+        radial-gradient(ellipse at 0% 35%, rgba(163,230,53,.055), transparent 28%),
+        var(--twos-bg);
+    color: var(--twos-text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.twos-app * {
+    box-sizing: border-box;
+}
+
+.twos-app button,
+.twos-app input,
+.twos-app select,
+.twos-app textarea {
+    font: inherit;
+}
+
+.twos-app button {
+    transition: all .2s ease;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.twos-app button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.twos-app button:focus-visible,
+.twos-app input:focus-visible,
+.twos-app select:focus-visible,
+.twos-app textarea:focus-visible {
+    outline: 2px solid var(--twos-lime);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.twos-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    width: 252px;
+    height: 100vh;
+    min-height: 100vh;
+    flex-shrink: 0;
+    padding: 28px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(12,19,32,.96);
+    border-right: 1px solid var(--twos-border);
+    backdrop-filter: blur(18px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.twos-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 7px 35px;
+}
+
+.twos-brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #d9f99d, #84cc16);
+    color: #17220e;
+    display: grid;
+    place-items: center;
+    font: 800 28px 'Manrope', sans-serif;
+    transform: rotate(-5deg);
+    box-shadow: 0 8px 24px rgba(163,230,53,.2);
+}
+
+.twos-brand b {
+    font: 800 19px 'Manrope', sans-serif;
+    letter-spacing: 1px;
+}
+
+.twos-brand b span {
+    color: var(--twos-lime);
+}
+
+.twos-brand small {
+    display: block;
+    color: var(--twos-muted);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    margin-top: 2px;
+}
+
+.twos-menu-label {
+    font-size: 10px;
+    color: #718096;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+    padding: 0 10px 10px;
+}
+
+.twos-sidebar > button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #91a0b5;
+    padding: 12px 11px;
+    border-radius: 11px;
+    text-align: left;
+    margin: 2px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.twos-sidebar > button:hover {
+    color: #f8fafc;
+    background: rgba(148,163,184,.07);
+}
+
+.twos-sidebar > button.active {
+    color: #bef264;
+    background: linear-gradient(
+        100deg,
+        rgba(163,230,53,.13),
+        rgba(163,230,53,.035)
+    );
+    border-color: rgba(163,230,53,.13);
+}
+
+.twos-sync {
+    margin-top: auto;
+    border: 1px solid var(--twos-border);
+    border-radius: 10px;
+    padding: 12px 10px;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.twos-sync i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e5a33d;
+    flex-shrink: 0;
+}
+
+.twos-sync i.online {
+    background: #8ddc5a;
+    box-shadow: 0 0 10px #8ddc5a66;
+}
+
+.twos-sync b {
+    display: block;
+    font-size: 10px;
+}
+
+.twos-sync small {
+    display: block;
+    color: var(--twos-muted);
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.twos-sidebar .twos-back-app {
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.twos-main {
+    flex: 1;
+    width: calc(100% - 252px);
+    min-width: 0;
+    max-width: none;
+    min-height: 100vh;
+    margin-left: 252px;
+    padding: 34px 42px 26px;
+}
+
+.twos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.twos-header small,
+.twos-profile small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--twos-muted);
+    font-weight: 700;
+}
+
+.twos-header h1 {
+    color: #f8fafc;
+    font: 800 clamp(25px, 2.3vw, 34px) 'Manrope', sans-serif;
+    margin: 5px 0 0;
+    letter-spacing: -1.2px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.twos-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid rgba(190,242,100,.3);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #d9f99d, #a3e635);
+    color: #17230a;
+    padding: 11px 15px;
+    font-size: 11px;
+    font-weight: 800;
+    /* box-shadow: 0 7px 22px rgba(163,230,53,.13); */
+}
+
+.twos-primary:hover {
+    /* background: linear-gradient(135deg, #ecfccb, #bef264);
+    box-shadow: 0 8px 25px rgba(163,230,53,.23); */
+    transform: translateY(-1px);
+}
+
+.twos-profile-page > .twos-back {
+    border: 0;
+    background: transparent;
+    color: var(--twos-muted);
+    padding: 0 0 15px;
+    font-size: 11px;
+}
+
+.twos-profile-page > .twos-back:hover {
+    color: var(--twos-lime);
+}
+
+.twos-form-actions > button:first-child {
+    border: 1px solid var(--twos-border);
+    background: #172438;
+    color: #cbd5e1;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 11px;
+}
+
+.twos-form-actions > button:first-child:hover {
+    background: #22334b;
+    color: #fff;
+    border-color: rgba(163,230,53,.25);
+}
+
+/* DELETE BUTTON */
+
+.twos-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    background: rgba(251,113,133,.09);
+    color: var(--twos-danger);
+    border: 1px solid rgba(251,113,133,.25);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.twos-delete:hover {
+    background: rgba(251,113,133,.18);
+    border-color: rgba(251,113,133,.45);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.twos-hero {
+    border: 1px solid rgba(96,165,250,.2);
+    border-radius: 20px;
+    padding: 27px 30px;
+    background: linear-gradient(
+        112deg,
+        #172943 0%,
+        #14243a 48%,
+        #152d2c 100%
+    );
+    box-shadow: 0 18px 50px rgba(0,0,0,.24);
+    margin-bottom: 17px;
+}
+
+.twos-hero-tag {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--twos-lime);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.twos-hero h2 {
+    color: #f8fafc;
+    font: 800 39px/1.05 'Manrope', sans-serif;
+    letter-spacing: -1.5px;
+    margin: 15px 0 8px;
+}
+
+.twos-hero h2 em {
+    color: var(--twos-lime);
+    font-style: normal;
+}
+
+.twos-hero p {
+    font-size: 12px;
+    color: #a8b6c9;
+    margin: 0;
+}
+
+.twos-rules {
+    display: flex;
+    gap: 8px;
+    margin-top: 19px;
+    flex-wrap: wrap;
+}
+
+.twos-rules span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 7px 10px;
+    border: 1px solid rgba(163,230,53,.2);
+    border-radius: 6px;
+    color: var(--twos-lime);
+    background: rgba(163,230,53,.04);
+}
+
+/* =========================================
+   METRIC CARDS
+========================================= */
+
+.twos-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.twos-metrics > div,
+.twos-profile-metrics > div {
+    background: linear-gradient(
+        145deg,
+        rgba(21,32,50,.96),
+        rgba(15,24,39,.96)
+    );
+    border: 1px solid var(--twos-border);
+    border-radius: 15px;
+    padding: 17px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
+}
+
+.twos-metrics small,
+.twos-profile-metrics small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    color: var(--twos-muted);
+    font-weight: 800;
+}
+
+.twos-metrics b {
+    display: block;
+    color: #f8fafc;
+    font: 700 30px 'Manrope', sans-serif;
+    margin: 7px 0;
+}
+
+.twos-metrics span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: var(--twos-muted);
+}
+
+/* =========================================
+   PANELS & RANKING
+========================================= */
+
+.twos-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(17,27,43,.97),
+        rgba(13,22,36,.97)
+    );
+    border: 1px solid var(--twos-border);
+    border-radius: 16px;
+    margin-bottom: 17px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.13);
+}
+
+.twos-panel-head {
+    padding: 17px 19px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.twos-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #e8eef8;
+    font: 700 14px 'Manrope', sans-serif;
+    margin: 0;
+}
+
+.twos-panel h3 svg {
+    color: var(--twos-lime);
+}
+
+.twos-rank {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 19px;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--twos-border);
+    text-align: left;
+    color: var(--twos-text);
+}
+
+.twos-rank:hover {
+    background: rgba(255,255,255,.035);
+}
+
+.twos-rank-no {
+    font: 700 17px 'Manrope', sans-serif;
+    color: var(--twos-lime);
+}
+
+.twos-rank > span {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.twos-rank small {
+    display: block;
+    color: var(--twos-muted);
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.twos-rank strong {
+    text-align: right;
+    font: 700 19px 'Manrope', sans-serif;
+    color: var(--twos-lime);
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.twos-search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--twos-border);
+    background: #0c1525;
+    padding: 8px 10px;
+    border-radius: 9px;
+    color: var(--twos-muted);
+}
+
+.twos-search:focus-within {
+    border-color: rgba(163,230,53,.55);
+    box-shadow: 0 0 0 3px rgba(163,230,53,.07);
+}
+
+.twos-search input {
+    width: 190px;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--twos-text);
+    font-size: 11px;
+}
+
+.twos-search input::placeholder {
+    color: #64748b;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.twos-table-wrap {
+    overflow-x: auto;
+}
+
+.twos-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.twos-table-wrap th {
+    text-align: left;
+    background: #141f31;
+    color: var(--twos-muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 11px 14px;
+}
+
+.twos-table-wrap td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--twos-border);
+    font-size: 11px;
+    color: #aebbd0;
+}
+
+.twos-table-wrap tbody tr {
+    cursor: pointer;
+}
+
+.twos-table-wrap tbody tr:hover {
+    background: rgba(148,163,184,.055);
+}
+
+.twos-table-wrap td b {
+    color: #f1f5f9;
+    font-size: 11px;
+}
+
+.twos-table-wrap td small {
+    display: block;
+    color: var(--twos-muted);
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.twos-lime {
+    color: var(--twos-lime) !important;
+    font-weight: 800;
+}
+
+.twos-empty {
+    padding: 18px;
+    color: var(--twos-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================
+   PLAYER PROFILE
+========================================= */
+
+.twos-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: linear-gradient(145deg, #142238, #101827);
+    border: 1px solid var(--twos-border);
+    border-radius: 16px;
+    padding: 19px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.13);
+}
+
+.twos-avatar {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #263d36, #172c2b);
+    color: #bef264;
+    border: 1px solid rgba(163,230,53,.15);
+    display: grid;
+    place-items: center;
+    font: 700 21px 'Manrope', sans-serif;
+}
+
+.twos-profile-info {
+    flex: 1;
+    min-width: 180px;
+}
+
+.twos-profile > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.twos-profile h2 {
+    color: #f8fafc;
+    font: 800 25px 'Manrope', sans-serif;
+    margin: 4px 0;
+}
+
+.twos-profile p {
+    font-size: 11px;
+    color: var(--twos-muted);
+    margin: 0;
+}
+
+.twos-profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.twos-profile-actions button {
+
+     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 11px;
+    border: 1px solid rgba(148, 163, 184, .2);
+    border-radius: 9px;
+    color: #dce6f4;
+    background: rgba(255, 255, 255, .055);
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.twos-profile-actions button:hover{
+    background: rgba(255, 255, 255, .11);
+}
+
+.twos-profile-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.twos-profile-metrics b {
+    display: block;
+    color: #f8fafc;
+    font: 700 23px 'Manrope', sans-serif;
+    margin-top: 6px;
+}
+
+/* =========================================
+   MODAL
+========================================= */
+
+.twos-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,15,.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    z-index: 1000;
+}
+
+.twos-modal {
+    width: min(540px,100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #142238, #0e1727);
+    border: 1px solid rgba(148,163,184,.2);
+    border-radius: 18px;
+    box-shadow: 0 25px 90px rgba(0,0,0,.55);
+    color: var(--twos-text);
+}
+
+.twos-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 22px;
+    background: rgba(255,255,255,.018);
+    border-bottom: 1px solid var(--twos-border);
+}
+
+.twos-modal-head h2 {
+    color: #f8fafc;
+    font: 800 19px 'Manrope', sans-serif;
+    margin: 0;
+}
+
+.twos-modal-head button {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--twos-border);
+    border-radius: 8px;
+    background: #1b2a40;
+    color: #cbd5e1;
+    font-size: 18px;
+}
+
+.twos-modal-head button:hover {
+    background: #293b53;
+    color: #fff;
+}
+
+/* =========================================
+   FORMS & INPUTS
+========================================= */
+
+.twos-form {
+    padding: 22px;
+    display: grid;
+    gap: 15px;
+}
+
+.twos-form label {
+    display: grid;
+    gap: 7px;
+    color: #aebbd0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.twos-form input,
+.twos-form select,
+.twos-form textarea {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    background: #0b1424;
+    color: #eef2ff;
+    border: 1px solid rgba(148,163,184,.2);
+    border-radius: 9px;
+    font-size: 12px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.twos-form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.twos-form input::placeholder,
+.twos-form textarea::placeholder {
+    color: #64748b;
+}
+
+.twos-form input:focus,
+.twos-form select:focus,
+.twos-form textarea:focus {
+    border-color: var(--twos-lime);
+    box-shadow: 0 0 0 3px rgba(163,230,53,.08);
+}
+
+.twos-form select option {
+    background: #101827;
+    color: #eef2ff;
+}
+
+.twos-form-section {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    font-weight: 800;
+    color: #bef264;
+    padding-top: 5px;
+    border-bottom: 1px solid var(--twos-border);
+    padding-bottom: 8px;
+}
+
+/* RUN GRID */
+
+.twos-run-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.twos-live-runs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, #1a2d42, #172a35);
+    border: 1px solid rgba(163,230,53,.2);
+    padding: 12px;
+    border-radius: 10px;
+    color: #aebbd0;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.twos-live-runs b {
+    font: 700 23px 'Manrope', sans-serif;
+    color: #bef264;
+}
+
+/* CHECKBOX */
+
+.twos-form .twos-check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fda4af;
+}
+
+.twos-form .twos-check input {
+    width: 15px;
+    height: 15px;
+    min-height: auto;
+    accent-color: var(--twos-danger);
+}
+
+/* FORM ACTIONS */
+
+.twos-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 5px;
+    padding-top: 8px;
+    border-top: 1px solid var(--twos-border);
+}
+
+.twos-form-actions button {
+    min-height: 38px;
+    font-weight: 700;
+}
+
+/* =========================================
+   TOAST & FOOTER
+========================================= */
+
+.twos-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: #172b35;
+    border: 1px solid rgba(163,230,53,.3);
+    color: #e2e8f0;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 11px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.3);
+    z-index: 1100;
+}
+
+.twos-footer {
+    text-align: center;
+    padding: 20px 0 4px;
+    color: #64748b;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+/* =========================================
+   SCROLLBARS
+========================================= */
+
+.twos-sidebar::-webkit-scrollbar,
+.twos-modal::-webkit-scrollbar,
+.twos-table-wrap::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.twos-sidebar::-webkit-scrollbar-thumb,
+.twos-modal::-webkit-scrollbar-thumb,
+.twos-table-wrap::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (min-width: 761px) and (max-width: 1100px) {
+    .twos-sidebar {
+        width: 220px;
+    }
+
+    .twos-main {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 28px 25px;
+    }
+}
+
+@media (max-width: 900px) {
+    .twos-metrics {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+    .twos-app {
+        display: block;
+    }
+
+    .twos-sidebar {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        border-right: 0;
+        border-bottom: 1px solid var(--twos-border);
+    }
+
+    .twos-brand {
+        margin: 0 12px 0 0;
+        padding: 0;
+    }
+
+    .twos-menu-label,
+    .twos-sync,
+    .twos-back-app {
+        display: none !important;
+    }
+
+    .twos-sidebar > button {
+        width: auto;
+        padding: 9px 10px;
+        margin: 0;
+    }
+
+    .twos-main {
+        width: 100%;
+        margin: 0;
+        padding: 22px 18px;
+    }
+
+    .twos-profile {
+        align-items: flex-start;
+    }
+
+    .twos-profile-actions {
+        width: 100%;
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 540px) {
+    .twos-sidebar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .twos-brand {
+        flex-shrink: 0;
+    }
+
+    .twos-sidebar > button {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    .twos-main {
+        padding: 19px 13px;
+    }
+
+    .twos-header {
+        gap: 10px;
+    }
+
+    .twos-header h1 {
+        font-size: 23px;
+    }
+
+    .twos-header .twos-primary {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+    .twos-hero {
+        padding: 20px;
+    }
+
+    .twos-hero h2 {
+        font-size: 30px;
+    }
+
+    .twos-metrics,
+    .twos-profile-metrics {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .twos-metrics > div {
+        padding: 12px;
+    }
+
+    .twos-panel-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .twos-search,
+    .twos-search input {
+        width: 100%;
+    }
+
+    .twos-profile-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .twos-modal {
+        max-height: 92vh;
+        border-radius: 14px;
+    }
+
+    .twos-modal-head {
+        padding: 15px 16px;
+    }
+
+    .twos-form {
+        padding: 16px;
+    }
+
+    .twos-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .twos-form-actions button {
+        flex: 1;
+    }
+
+    .twos-toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        text-align: center;
+    }
+}
+
+
+
+/* For Search Filtering */
+/* Search, filters and tables */
+.twos-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.twos-panel-head h3 {
+    margin: 0 0 14px;
+}
+
+.twos-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.twos-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #0b1422;
+    color: #8091a8;
+}
+
+.twos-search:focus-within {
+    border-color: rgba(163, 230, 53, .5);
+    box-shadow: 0 0 0 3px rgba(163, 230, 53, .07);
+}
+
+.twos-search input {
+    width: 190px;
+    min-width: 0;
+    padding: 10px 0;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    background: transparent;
+    font-size: 10px;
+}
+
+.twos-search input::placeholder {
+    color: #687990;
+}
+
+.twos-filters select {
+    padding: 10px 11px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: #dce6f4;
+    background: #0b1422;
+    font-size: 10px;
+    outline: 0;
+}
+
+@media (max-width: 700px) {
+    .twos-panel-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .twos-filters {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .twos-search {
+        flex: 1;
+    }
+
+    .twos-search input {
+        width: 100%;
+    }
+
+    .twos-filters select {
+        flex: 1;
+        min-width: 0;
+    }
+}
