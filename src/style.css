@@ -84,6 +84,12 @@ aside {
     align-items: center;
     margin: 0 0 48px 5px;
 }
+.logo-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 8px;
+}
 
 .logo>div {
     width: 44px;
