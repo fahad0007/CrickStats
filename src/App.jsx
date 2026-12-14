@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'; import { Activity, Users, Plus, Search, Trophy, Target, Edit3, Trash2, X, Save, ChevronRight, BarChart3, CalendarDays, Medal } from 'lucide-react'; 
-import logo1 from "../Logo1.png"
+import logo1 from "../Logo3.png"
 import { db, firebaseReady } from './firebase'; import { collection, doc, setDoc, onSnapshot, writeBatch } from 'firebase/firestore';
 import TwosOnly from './TwosOnly';
 const blank = { id: '', name: '', team: '', role: 'Batsman', jersey: '', matches: 0, innings: 0, runs: 0, balls: 0, fours: 0, sixes: 0, notOut: 0, highScore: 0, wickets: 0, overs: 0, conceded: 0, catches: 0 };
